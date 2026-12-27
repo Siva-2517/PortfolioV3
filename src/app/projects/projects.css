@@ -1,0 +1,323 @@
+.inner {
+  padding-block: 55px 110px;
+}
+.back {
+  font-size: 15px;
+  margin-bottom: 45px;
+}
+.back svg {
+  rotate: 180deg;
+}
+.inner h1 {
+  font-size: clamp(45px, 6.2vw, 92px);
+}
+.filters,
+.filters [role="group"],
+.filters label,
+.archive-actions {
+  display: flex;
+  align-items: center;
+}
+.filters {
+  justify-content: space-between;
+  gap: 14px;
+  margin-block: 32px;
+}
+.filters [role="group"] {
+  gap: 6px;
+}
+.filters label {
+  width: min(36%, 340px);
+  position: relative;
+  color: #acb3c7;
+}
+.filters label svg {
+  position: absolute;
+  left: 15px;
+  pointer-events: none;
+}
+.filters input,
+.filters button {
+  border: 1px solid #ffffff38;
+  border-radius: 10px;
+  background: #10121b;
+  min-height: 44px;
+  font-size: 14px;
+}
+.filters input {
+  padding: 8px 14px 8px 43px;
+  width: 100%;
+}
+.filters input::placeholder {
+  color: #a6acbd;
+}
+.filters button {
+  padding: 8px 16px;
+  color: #cdd1df;
+  font-weight: 500;
+}
+.filters button:hover {
+  border-color: #957bdd;
+}
+.filters button[aria-pressed="true"] {
+  border-color: #9477e8;
+  background: #342455;
+  color: white;
+}
+.empty {
+  background: var(--color-panel);
+  text-align: center;
+  padding: 55px 16px;
+  border-radius: 18px;
+}
+.empty h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+.empty button {
+  min-height: 44px;
+}
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.archive-item {
+  --tint: #ac91ff;
+  --inset: clamp(22px, 2.3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  background: #10111a;
+  padding: var(--inset) var(--inset) 14px;
+  border: 1px solid #ffffff24;
+  border-radius: 20px;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.archive-item[data-category="Full-stack"] {
+  --tint: #9fbaff;
+}
+.archive-item[data-category="Software"] {
+  --tint: #7edafa;
+}
+.archive-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  align-items: center;
+  min-height: 94px;
+}
+.preview {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 41%;
+  height: calc(100px + var(--inset));
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse, #6747ce29, transparent 72%);
+  border-radius: 0 20px 0 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#a598ff55 0.85px, transparent 1px) 0 0/14px 14px;
+  mask-image: radial-gradient(ellipse at 60% 40%, black 18%, transparent 73%);
+}
+.preview .project-art {
+  position: absolute;
+  width: 90%;
+  height: 74%;
+  right: 2%;
+  top: 52%;
+  translate: 0 -50%;
+  margin: 0;
+  color: var(--tint);
+  filter: drop-shadow(0 0 7px #7354ff55);
+}
+.preview .art-agentlens {
+  width: 110%;
+  right: -8%;
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+}
+.preview :is(.art-chronicle, .art-nulaware, .art-rag-assistant, .art-snaplink) {
+  color: #73bbff;
+}
+.preview .art-chronicle {
+  rotate: 32deg;
+}
+.category {
+  color: var(--tint);
+  font-size: 13px;
+  font-weight: 550;
+}
+.archive-item h2 {
+  font-size: clamp(24px, 2.25vw, 34px);
+  margin-top: 6px;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.archive-item p {
+  margin: 18px 0;
+  color: #b5bacc;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.archive-item .stack {
+  margin-top: auto;
+  margin-bottom: 23px;
+}
+.archive-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  gap: clamp(14px, 2vw, 30px);
+  flex-wrap: wrap;
+  row-gap: 0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.archive-actions a {
+  gap: 7px;
+  min-height: 44px;
+  color: #ced2e1;
+}
+.archive-actions a[href^="/projects/"] {
+  color: #beaaff;
+  margin-right: auto;
+  font-weight: 600;
+}
+.archive-actions a:hover {
+  color: white;
+}
+.archive-actions a:last-child svg {
+  transform: none;
+}
+.archive-item:focus-within {
+  border-color: var(--tint);
+}
+@media (hover: hover) {
+  .archive-item:hover {
+    border-color: #7767ab;
+    background: #141522;
+  }
+  .archive-item:hover .project-art {
+    scale: 1.05;
+  }
+}
+@media (max-width: 960px) {
+  .archive-grid {
+    gap: 16px;
+  }
+  .archive-item {
+    --inset: 20px;
+  }
+  .archive-actions {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .archive-actions a {
+    gap: 5px;
+  }
+  .archive-item p {
+    font-size: 15px;
+  }
+  .filters button {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+    margin-block: 24px;
+  }
+  .filters label {
+    width: 100%;
+  }
+  .filters input {
+    font-size: 16px;
+  }
+  .archive-grid {
+    grid-template-columns: 1fr;
+  }
+  .archive-item {
+    padding-bottom: 8px;
+  }
+  .archive-heading {
+    min-height: 68px;
+  }
+  .preview {
+    height: 94px;
+    width: 38%;
+    max-width: 190px;
+  }
+  .archive-item h2 {
+    font-size: clamp(22px, 5.7vw, 28px);
+  }
+  .archive-item p {
+    margin: 13px 0 16px;
+  }
+  .archive-item .stack {
+    margin-bottom: 16px;
+  }
+  .archive-actions {
+    padding-top: 5px;
+  }
+}
+@media (min-width: 750px) and (max-width: 800px) {
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .archive-item {
+    --inset: 16px;
+  }
+  .archive-item h2 {
+    font-size: 23px;
+  }
+  .archive-item .stack li {
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 550px) {
+  .inner {
+    padding-block: 28px 64px;
+  }
+  .back {
+    margin-bottom: 24px;
+  }
+  .filters [role="group"] {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 5px;
+  }
+  .filters button {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+  .archive-item {
+    --inset: 17px;
+  }
+}
+@media (max-width: 375px) {
+  .filters button {
+    font-size: 12px;
+  }
+  .archive-item {
+    --inset: 14px;
+  }
+  .archive-actions {
+    font-size: 12px;
+    column-gap: 10px;
+  }
+  .archive-actions a {
+    gap: 4px;
+  }
+  .archive-actions a svg {
+    width: 14px;
+  }
+}

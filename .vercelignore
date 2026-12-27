@@ -1,0 +1,7 @@
+resumes/
+data.ts
+.qa/
+tests/
+test-results/
+playwright-report/
+.env*
