@@ -17,6 +17,7 @@ for (const route of routes) {
     expect(response?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     expect(await page.title()).toContain("Siva Surya P");
+    if (route === "/") await page.getByRole("dialog", { name: "Portfolio introduction" }).waitFor({ state: "detached" });
     await page.evaluate(() => document.fonts.ready);
     for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });

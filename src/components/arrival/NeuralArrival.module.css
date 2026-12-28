@@ -1,0 +1,224 @@
+:global(html):has(.overlay[open]) {
+  overflow: visible;
+}
+.overlay[open] {
+  box-shadow: none;
+  border-radius: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 42% 45%, #723afa13, transparent 47%),
+    radial-gradient(ellipse at 60% 55%, #1474ff12, transparent 44%), var(--color-base);
+  color: var(--color-ink);
+  touch-action: none;
+  animation: dissolve 3.8s ease-in-out both;
+}
+.overlay::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.overlay [data-scene] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  pointer-events: none;
+}
+.overlay [data-scene] > svg {
+  width: min(116vw, 77vh, 620px);
+  max-width: none;
+  height: auto;
+  grid-area: 1/1;
+  animation: settle 3.8s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+.overlay [data-scene]::before {
+  content: "";
+  position: absolute;
+  width: min(65vw, 54vh, 420px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #b9aaff40, #975bff19 36%, transparent);
+  animation: ignite 2s ease-out both;
+}
+.overlay g > g > path {
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  animation: connect 0.82s ease-out both;
+}
+.overlay g > g > path:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.overlay g > g > path:nth-child(3) {
+  animation-delay: 0.68s;
+  opacity: 0.56;
+}
+.overlay g > g > path:nth-child(4) {
+  animation-delay: 0.96s;
+  opacity: 0.31;
+}
+.overlay [data-wave] {
+  animation: activate 0.55s ease-out both;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+.overlay [data-wave="1"] {
+  animation-delay: 0.44s;
+}
+.overlay [data-wave="2"] {
+  animation-delay: 0.88s;
+}
+.overlay [data-scene] > svg > circle {
+  filter: drop-shadow(0 0 9px #c8c1ff);
+  animation: activate 0.32s ease-out both;
+}
+.overlay svg > g > path {
+  stroke-width: 2.4;
+  stroke-dasharray: 0.12 1;
+  animation: signal 1.4s 0.85s ease-in-out both;
+}
+.overlay [data-identity] {
+  position: absolute;
+  top: 56%;
+  animation: fadeName 0.35s 2.9s ease-in both;
+  text-align: center;
+  width: 100%;
+  padding-inline: 12px;
+}
+.overlay strong,
+.overlay span {
+  display: block;
+  animation: appear 0.74s 1.72s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.overlay strong {
+  font: 600 clamp(34px, 8vw, 80px)/1.12 var(--font-display);
+  letter-spacing: -0.055em;
+}
+.overlay span {
+  margin-top: 12px;
+  font-size: clamp(14px, 3.75vw, 22px);
+  letter-spacing: -0.02em;
+  color: #bfc4ed;
+  animation-delay: 1.96s;
+}
+@keyframes connect {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes activate {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes signal {
+  from {
+    stroke-dashoffset: 0.12;
+    opacity: 0;
+  }
+  36% {
+    opacity: 0.95;
+  }
+  to {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes ignite {
+  from {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes settle {
+  0% {
+    transform: scale(0.85);
+  }
+  34% {
+    transform: scale(1);
+  }
+  60%,
+  100% {
+    transform: translateY(-36%) scale(0.74);
+  }
+  80% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes appear {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fadeName {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dissolve {
+  0%,
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .overlay [data-wave="2"] {
+    filter: none;
+  }
+  .overlay g > g > path:nth-child(4) {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  .overlay strong {
+    font-size: clamp(26px, 9vh, 40px);
+  }
+  .overlay span {
+    margin-top: 4px;
+    font-size: 14px;
+  }
+  .overlay [data-identity] {
+    top: 49%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay[open] {
+    display: none;
+    animation: none;
+  }
+}

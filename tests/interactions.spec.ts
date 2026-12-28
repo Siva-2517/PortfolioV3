@@ -109,6 +109,7 @@ test("interactive data flow on all three case studies", async ({ page }) => {
 
 test("cursor respects text, idle, reduced motion and touch", async ({ page, browser }) => {
   await page.goto("/");
+  await page.getByRole("dialog", { name: "Portfolio introduction" }).waitFor({ state: "detached" });
   const trail = page.locator(".pointer-light");
   await page.mouse.move(22, 350);
   await page.mouse.move(75, 410, { steps: 12 });

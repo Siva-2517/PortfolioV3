@@ -4,6 +4,7 @@ import { ResumeMenu } from "@/components/ResumeMenu";
 import { Icon } from "@/components/Icons";
 import { SelectedProjects } from "@/components/Projects";
 import { Background } from "@/components/Background";
+import { NeuralArrival } from "@/components/arrival/NeuralArrival";
 import { Network } from "@/components/Network";
 
 export const metadata = { alternates: process.env.SITE_URL ? { canonical: "/" } : undefined };
@@ -24,6 +25,7 @@ export default function Home() {
           }).replace(/</g, "\\u003c"),
         }}
       />
+      <NeuralArrival />
       <section className="hero" id="home" aria-labelledby="name">
         <div className="wrap hero-inner">
           <div className="hero-copy">
